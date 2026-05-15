@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0f1e 0%, #0c1222 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Press Start 2P', 'Courier New', monospace;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Анимированный фон */
+body::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 50%, rgba(255,200,50,0.05) 0%, transparent 50%);
+    animation: bgPulse 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes bgPulse {
+    0%, 100% { transform: translate(-25%, -25%) rotate(0deg); opacity: 0.5; }
+    50% { transform: translate(-25%, -25%) rotate(5deg); opacity: 1; }
+}
+
+.game-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+.game-container {
+    background: #00000055;
+    border-radius: 32px;
+    padding: 20px;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    backdrop-filter: blur(2px);
+}
+
+canvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: 20px;
+    box-shadow: 0 0 0 3px #ffd966, 0 0 0 8px #2a2f3f;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+canvas:active {
+    transform: scale(0.99);
+}
+
+/* Информационная панель */
+.info-panel {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: rgba(17, 22, 31, 0.85);
+    backdrop-filter: blur(8px);
+    padding: 12px 24px;
+    border-radius: 60px;
+    border: 1px solid #ffcc44;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.score-box, .best-box {
+    background: #000000aa;
+    padding: 8px 24px;
+    border-radius: 40px;
+    color: #ffd966;
+    text-shadow: 0 0 5px #ffaa33;
+    letter-spacing: 1px;
+    font-size: 1.4rem;
+    font-family: monospace;
+    transition: all 0.2s ease;
+}
+
+.score-box span:first-child, .best-box span:first-child {
+    color: white;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.score-box:hover, .best-box:hover {
+    transform: scale(1.05);
+    background: #000000dd;
+}
+
+/* Кнопка рестарта */
+.restart-btn {
+    background: linear-gradient(135deg, #ffb347, #ff7e05);
+    border: none;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 8px 28px;
+    border-radius: 40px;
+    color: #1e1a0c;
+    cursor: pointer;
+    transition: 0.1s linear;
+    box-shadow: 0 5px 0 #a34000;
+    letter-spacing: 1px;
+}
+
+.restart-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #a34000;
+}
+
+/* Управление */
+.controls {
+    display: flex;
+    gap: 12px;
+    background: #00000077;
+    padding: 6px 18px;
+    border-radius: 60px;
+}
+
+.control-key {
+    background: #2a2f3f;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    color: #ffdd99;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 1px 3px black;
+}
+
+/* Статус игры */
+.status {
+    background: #00000099;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.7; text-shadow: 0 0 0 #ffaa44; }
+    50% { opacity: 1; text-shadow: 0 0 5px #ffaa44; }
+}
+
+/* Подсказки внизу */
+.tips {
+    text-align: center;
+    margin-top: 20px;
+    background: rgba(0,0,0,0.6);
+    padding: 10px 20px;
+    border-radius: 40px;
+    backdrop-filter: blur(4px);
+}
+
+.tips span {
+    color: #ffdd99;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 1100px) {
+    canvas {
+        width: 90vw;
+        height: auto;
+    }
+    
+    .info-panel {
+        gap: 10px;
+        padding: 10px 15px;
+    }
+    
+    .score-box, .best-box {
+        padding: 5px 15px;
+        font-size: 1rem;
+    }
+    
+    .restart-btn {
+        padding: 6px 18px;
+        font-size: 1rem;
+    }
+    
+    .control-key {
+        padding: 4px 10px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .controls {
+        order: 1;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .status {
+        order: 2;
+    }
+}
